@@ -1,26 +1,26 @@
-#Cahier des charges
+# Cahier des charges
 
-#1.	Présentation du Contexte de la Problématique
+# 1.	Présentation du Contexte de la Problématique
 
-#1.1	Client
+# 1.1	Client
 
 Geraldine Durant, développeuse web fullstack.
 
-#1.2	Prestataires
+# 1.2	Prestataires
 
 Développeuse web
 
-#2.	Utilisateurs
+# 2.	Utilisateurs
 
 Développeuse web.
 
-#3.	Fonctionnalités
+# 3.	Fonctionnalités
 
 Centraliser la surveillance des sites.
 
 Vérifier que les sites fonctionnent.
 
-#4.	Exigences non fonctionnelles
+# 4.	Exigences non fonctionnelles
 
 Un dashboard qui affiche la liste des sites avec un indicateur de leurs états.
 
@@ -30,13 +30,13 @@ Configurer les tests pour chaque site.
 
 Système de notification.
 
-#5.	Les Contraintes
+# 5.	Les Contraintes
 
 Pouvoir investiguer en lignes de commande.
 
 Développé en Python.
 
-#6.	Gestion de projet
+# 6.	Gestion de projet
 
 On va travailler en agile.
 
