@@ -20,13 +20,13 @@ Centraliser la surveillance des sites.
 
 Vérifier que les sites fonctionnent.
 
-# 4.	Exigences non fonctionnelles
-
 Un dashboard qui affiche la liste des sites avec un indicateur de leurs états.
 
 Indices sur les problèmes des sites.
 
 Configurer les tests pour chaque site.
+
+# 4.	Exigences non fonctionnelles
 
 Système de notification.
 
