@@ -49,13 +49,13 @@ Seul la cliente, Mme Géraldine Durant, une développeuse aguerrie, utilisera le
 
 # Contraintes
 
-       -La cliente demande que le site soit développé en Python, son outil de travail principal, afin de faciliter les maintenances.
+    -La cliente demande que le site soit développé en Python, son outil de travail principal, afin de faciliter les maintenances.
 
-       -La cliente préfère que l'interface de débogage soit présentée sous forme de lignes de code.
+    -La cliente préfère que l'interface de débogage soit présentée sous forme de lignes de code.
 
 # Exigences non fonctionnelle
 
-       -L'activation des notifications en dehors des heures de travail est déterminée par les préférences de l'utilisateur via un menu de paramétrage.
+    -L'activation des notifications en dehors des heures de travail est déterminée par les préférences de l'utilisateur via un menu de paramétrage.
 
 # Enveloppe budgétaire
 
