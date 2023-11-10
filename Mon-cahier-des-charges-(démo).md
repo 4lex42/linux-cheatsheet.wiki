@@ -6,7 +6,7 @@ Mme Géraldine Durant, une développeuse fullstack avec plus de 10 ans d'expéri
 
 # Objectif
 
-Le produit doit prendre la forme d'une plateforme constamment accessible à la cliente, lui permettant de gérer tous les sites sur lesquels elle travaille. Cette plateforme doit inclure des outils de débogage pour détecter et signaler les erreurs éventuelles affectant ses sites. La demande concerne uniquement le développement de la plateforme, tandis que sa maintenance sera gérée directement par la cliente.
+Le but principal de ce projet est de fournir au client un outil de surveillance complet, afin d'optimiser la gestion quotidienne de ses sites web. En automatisant cette surveillance, elle pourra consacrer plus de temps au développement, à la mise en production et à la maintenance, ce qui renforcera sa productivité.
 
 # Utilisateur
 
@@ -35,9 +35,7 @@ Seul la cliente, Mme Géraldine Durant, une développeuse aguerrie, utilisera le
 
    4. Interface en ligne de commande
 
-       -Offrir la possibilité d'examiner un site particulier à travers une interface en ligne de commande.
-
-       -Intégrer des fonctionnalités spécifiques en ligne de commande.
+       -Intégrer des fonctionnalités spécifiques en ligne de commande (pour la vérification des ports ouverts et des temps de chargement par exemple).
 
    5. Configuration du site
 
