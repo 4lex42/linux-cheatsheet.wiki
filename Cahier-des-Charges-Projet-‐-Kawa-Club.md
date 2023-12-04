@@ -25,9 +25,9 @@ Le produit sera destiné aux employés de Kawa Club, permettant un accès géné
 - Ajout et suppression de produits à la liste existante.
 - Classification des produits en catégories pour faciliter la recherche.
 
-## 7. Contraintes
+## 7. Contraintes non fonctionnelles
 
-[À compléter]
+Le site doit être adapté à l'utilisation sur ordinateur et sur tablette pour être utilisé plus facilement.
 
 ## 8. Enveloppe budgétaire
 
