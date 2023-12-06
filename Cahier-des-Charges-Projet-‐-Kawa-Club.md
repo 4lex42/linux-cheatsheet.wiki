@@ -4,7 +4,7 @@ Kawa Club, un café stand de dessert au Fox Food Market ouvert depuis le 1er jui
 
 ## 2. Présentation du projet
 
-Les employés de Kawa Club rencontrent des difficultés à se rappeler des ingrédients et des allergies présents dans les produits. Le client souhaite développer un site web permettant aux employés d'obtenir la liste complète des ingrédients et allergies pour chaque produit du magasin. Il faut également afficher les routines journalières et les horaires des étudiants.
+Les employés de Kawa Club rencontrent des difficultés à se rappeler des ingrédients et des allergies présents dans les produits. Le client souhaite développer un site web permettant aux employés d'obtenir la liste complète des ingrédients et allergies pour chaque produit du magasin. Il faut également afficher les routines journalières et les horaires des étudiants. La maintenance du site sera faite par le prestataire, M. Lefèvre.
 
 ## 3. Objectif du client
 
