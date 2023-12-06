@@ -1,19 +1,19 @@
 ## 1. Présentation du client
 
-Kawa Club, un café, stand de désert au Fox Food Market ouvert depuis le 1er juin 2023. Ils proposent une variété de déserts, petits déjeunés, de sandwichs et de boissons. Leurs employé sont composé en majorité d'étudiants.
+Kawa Club, un café stand de dessert au Fox Food Market ouvert depuis le 1er juin 2023. Ils proposent une variété de desserts, petits déjeuners, de sandwiches et de boissons. Leurs employés sont composés en majorité d'étudiants.
 
 ## 2. Présentation du projet
 
-Les employés de Kawa Club rencontrent des difficultés à se rappeler des ingrédients et des allergies présents dans les produits. Le client souhaite développer un site permettant aux employés d'obtenir la liste complète des ingrédients et allergies pour chaque produit du magasin. 
+Les employés de Kawa Club rencontrent des difficultés à se rappeler des ingrédients et des allergies présents dans les produits. Le client souhaite développer un site web permettant aux employés d'obtenir la liste complète des ingrédients et allergies pour chaque produit du magasin. Il faut également afficher les routines journalières et les horaires des étudiants.
 
 ## 3. Objectif du client
 
-Faciliter la recherche d'informations sur les produits pour permettre une réponse rapide aux demandes des clients concernant les ingrédients et allergies des produits. Comme il y a beaucoup d'étudiants, les horaires changent souvent et il faut faciliter l'affichage des horaires et sa modification en fonction des jours.
+Faciliter la recherche d'informations sur les produits pour permettre une réponse rapide aux demandes des clients concernant les ingrédients et allergies des produits. Comme il y a beaucoup d'étudiants, les horaires changent souvent et il faut faciliter l'affichage des horaires en fonction des jours ainsi que les tâches journalières. Ce site vise à améliorer l'efficacité opérationnelle et la satisfaction client.
 
 ## 4. Intervenants
 
 - **Client:** Kawa Club
-- **Prestataire:** M. Laroy
+- **Prestataire:** M. Lefèvre
 
 ## 5. Cible / Utilisateurs
 
@@ -24,7 +24,10 @@ Le produit sera destiné aux employés de Kawa Club, permettant un accès géné
 - Les utilisateurs peuvent modifier la liste des ingrédients et des allergies.
 - Ajout et suppression de produits à la liste existante.
 - Classification des produits en catégories pour faciliter la recherche.
-- Une fonction permettant d'afficher et de modifier les horaires des employés.
+- Une fonction permettant d'afficher les horaires des employés.
+- Une fonction affichant les routines et rappelant ce qu'il faut faire chaque jour.
+- Sécurisation du site grâce à un identifiant et un mot de passe pour chaque employé (par exemple HTTPS, hachage,...).
+- Le site doit s'adapter à tous les navigateurs.
 
 ## 7. Contraintes non fonctionnelles
 
