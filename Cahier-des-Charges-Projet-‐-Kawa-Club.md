@@ -43,4 +43,4 @@ Le projet est prévu sur une période de 3 mois, organisé en itérations de 2 s
 
 ## 10. Prototype / MVP
 
-La première itération, constituant le MVP, consistera en une base de données référençant tous les produits du Kawa Club.
+La première itération, constituant le MVP, consistera en l'affichage du site ainsi que la lecture de la base de donnée.
