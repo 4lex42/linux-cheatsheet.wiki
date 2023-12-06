@@ -24,7 +24,7 @@ Le produit sera destiné aux employés de Kawa Club, permettant un accès géné
 - Les utilisateurs peuvent modifier la liste des ingrédients et des allergies.
 - Ajout et suppression de produits à la liste existante.
 - Classification des produits en catégories pour faciliter la recherche.
-- Une fonction permettant d'afficher les horaires des employés.
+- Une fonction permettant d'afficher les horaires des employés ainsi que leurs noms.
 - Une fonction affichant les routines et rappelant ce qu'il faut faire chaque jour.
 - Sécurisation du site grâce à un identifiant (un seul pour tous les employé).
 - Le site doit s'adapter à tous les navigateurs.
