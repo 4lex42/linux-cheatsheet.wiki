@@ -4,11 +4,11 @@ Kawa Club, un café stand de dessert au Fox Food Market ouvert depuis le 1er jui
 
 ## 2. Présentation du projet
 
-Les employés de Kawa Club rencontrent des difficultés à se rappeler des ingrédients et des allergies présents dans les produits. Le client souhaite développer un site web permettant aux employés d'obtenir la liste complète des ingrédients et allergies pour chaque produit du magasin. Il faut également afficher les routines journalières et les horaires des étudiants. La maintenance du site sera faite par le prestataire, M. Lefèvre.
+Les employés de Kawa Club rencontrent des difficultés à se rappeler des ingrédients et des allergies présents dans les produits. Le client souhaite développer un site web permettant aux employés d'obtenir la liste complète des ingrédients et allergies pour chaque produit du magasin. Il faut également afficher les routines et les horaires des étudiants. La maintenance du site sera faite par le prestataire, M. Lefèvre.
 
 ## 3. Objectif du client
 
-Faciliter la recherche d'informations sur les produits pour permettre une réponse rapide aux demandes des clients concernant les ingrédients et allergies des produits. Comme il y a beaucoup d'étudiants, les horaires changent souvent et il faut faciliter l'affichage des horaires en fonction des jours ainsi que les tâches journalières. Ce site vise à améliorer l'efficacité opérationnelle et la satisfaction client.
+Faciliter la recherche d'informations sur les produits pour permettre une réponse rapide aux demandes des clients concernant les ingrédients et allergies des produits. Comme il y a beaucoup d'étudiants, les horaires changent souvent et il faut faciliter l'affichage des horaires en fonction des jours ainsi que les tâches à faire à l'ouverture et à la fermeture. Ce site vise à améliorer l'efficacité opérationnelle et la satisfaction client.
 
 ## 4. Intervenants
 
@@ -26,8 +26,9 @@ Le produit sera destiné aux employés de Kawa Club, permettant un accès géné
 - Classification des produits en catégories pour faciliter la recherche.
 - Une fonction permettant d'afficher les horaires des employés.
 - Une fonction affichant les routines et rappelant ce qu'il faut faire chaque jour.
-- Sécurisation du site grâce à un identifiant et un mot de passe pour chaque employé (par exemple HTTPS, hachage,...).
+- Sécurisation du site grâce à un identifiant (un seul pour tous les employé).
 - Le site doit s'adapter à tous les navigateurs.
+- Le manager peut accéder à une interface qui lui permet de modifier les produit et l'horaire grâce à un mot de passe.
 
 ## 7. Contraintes non fonctionnelles
 
