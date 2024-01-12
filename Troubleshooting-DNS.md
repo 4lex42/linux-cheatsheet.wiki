@@ -15,10 +15,12 @@
 - **wireshark:** Analyse des paquets entre le serveur DHCP et le client1.
 
 #### Symptôme Collecté
-Après le lancement de la simulation, le client1 ne peut pas accéder à Internet. Ping réussi avec IP (8.8.8.8) mais échoue avec URL (www.google.com). Aucune information DNS dans /etc/resolv.conf.
+Après le lancement de la simulation, le client1 ne peut pas accéder à Internet. Ping réussi avec IP (8.8.8.8) mais échoue avec URL (www.google.com). Il n'y a aucune information DNS dans /etc/resolv.conf.
 
 #### Explication du Bug
-Le serveur DHCP ne transmet pas l'IP du serveur DNS. (Wireshark n'a révélé aucune information concernant le DNS.)
+Comme le client n'avait pas encore d'addresse ip, j'ai utilisé la commande dhclient -r et dhclient afin de lui attribuer une nouvelle addresse ip dynamique.
+J'ai remarqué que le ping de www.google.com ne fonctionnait toujours pas alors, j'ai lancé une trace Wireshark et après quelques manipulations, j'ai remarqué que le serveur DHCP ne transmet pas l'IP du serveur DNS. (Wireshark n'a révélé aucune information concernant le DNS.) 
+Donc, le poste Client-1 n'obtient pas l’adresse du domaine lorsque celui-ci reçoit une adresse dynamique du serveur DHCP.
 
 #### Proposition de Solution
 Ajouter la ligne suivante dans /etc/dhcp/dhcpd.conf sur le serveur DHCP :
@@ -26,6 +28,10 @@ Ajouter la ligne suivante dans /etc/dhcp/dhcpd.conf sur le serveur DHCP :
 ```plaintext
 option domain-name-servers 192.168.0.1;
 ```
+
+Il faut ensuite redémarrer le DHCP sur les serveurs et redemander une adresse ip pour le client.
+Le ping de www.google.com fonctionne désormais.
+
 ### Illustrations
 
 1) Capture d'écran d'un ping réussi avec l'adresse IP 8.8.8.8 et d'un ping échoué avec l'URL [www.google.com](http://www.google.com/) : 
@@ -64,17 +70,25 @@ Le client parvient a joindre l'adresse [www.google.com](http://www.google.com/) 
 - **wireshark:** Capture des paquets DNS pour analyser les réponses.
 
 ## Symptôme Collecté
-Accès à Internet fonctionnel, mais problème d'accès au site intranet ([www.formation.lab](http://www.formation.lab/)). Wireshark montre que le DNS ne renvoie pas l'adresse IP correcte.
+Accès à Internet fonctionnel, mais problème d'accès au site intranet ([www.formation.lab](http://www.formation.lab/)). Wireshark montre que le DNS ne renvoie pas le bon name server. 
 
 ## Explication du Bug
-Le DNS n'est pas configuré pour la zone formation.lab. Aucune réponse appropriée pour l'URL [www.formation.lab](http://www.formation.lab/).
+J'ai regardé le fichier de configuration du soa et j'ai remarqué qu'il n'y avait pas de zone formation.lab de configuré.
+Le DNS n'est donc pas configuré pour la zone formation.lab. 
+Il n'y a donc aucune réponse appropriée pour l'URL [www.formation.lab](http://www.formation.lab/). 
 
 ## Proposition de Solution
 Modifier la configuration du resolver /etc/bind/resolv.conf :
 - Ajouter la zone formation.lab.
 - Rediriger les requêtes vers le SOA (192.168.0.2).
 
+Il vaut ensuite redémmarer le resolver  et on peut désormais accéder à www.formation.lab depuis le Client.
+
 ## Illustrations
+- Trace Wireshark qui montre que le DNS ne renvoie pas au bon name server: 
+
+![Wireshark](https://github.com/4lex42/linux-cheatsheet/assets/147047219/d6df1666-2b26-47a5-9ae4-50c1412cce8d)
+
 - Capture d'écran d'une requête nslookup www.formation.lab avant la résolution du problème : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/9026d2aa-a406-42db-a1f2-29007fbb6ee0)
@@ -95,7 +109,6 @@ Ajout de la zone formation.lab et redirection vers le SOA.
 
 Le ping réussi indique une résolution DNS correcte pour [www.formation.lab](http://www.formation.lab/).
 
-
 # Situation 3
 
 ## Outils Utilisés
@@ -106,7 +119,8 @@ Le ping réussi indique une résolution DNS correcte pour [www.formation.lab](ht
 La zone formation.lab ne démarre pas correctement sur le serveur SOA.
 
 ## Explication du Bug
-Erreurs dans le fichier de zone formation.lab : manque de point après le nom de domaine, ligne MX incorrecte, et absence de point après le NS du SOA. Ce point sert à indiquer à la zone que le domaine est terminé.
+J'ai lancé une trace Wireshark lors de la tentative de ping à formation.lab et j'ai remarqué que le nom de domaine était "www.formation.lab.formation.lab". J'a donc cherché dans le fichier de zone formation.lab du soa et y ai remarqué des points manquants.
+Les erreurs dans le fichier de zone formation.lab : manque de point après le nom de domaine, ligne MX incorrecte, et absence de point après le NS du SOA. Ce point sert à indiquer à la zone que le domaine est terminé.
 
 ## Proposition de Solution
 Corriger le fichier /etc/bind/formation.lab sur le serveur SOA :
@@ -114,7 +128,13 @@ Corriger le fichier /etc/bind/formation.lab sur le serveur SOA :
 - Ajouter le point après le NS du SOA (ex. @ IN NS soa.formation.lab.).
 - Modifier la ligne @ IN MX 10 mail en @ IN MX 10 mail.formation.lab..
 
+J'ai ensuite redémaré le soa et fait un ping à soa.formation.lab et ça fonctionnait.
+
 ## Illustrations
+- Trace Wireshark montrant le mauvais nom de domaine :
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6eab3ca3-e0d0-4637-852e-d6cf4149b61d)
+
 - Capture d'écran du message d'erreur lors du démarrage de la zone formation.lab : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/c3424013-bd3d-4017-b2da-cf6c90c9fd90)
