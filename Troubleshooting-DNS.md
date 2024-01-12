@@ -82,7 +82,7 @@ Le client parvient a joindre l'adresse [www.google.com](http://www.google.com/) 
 ## Symptôme Collecté
 Accès à Internet fonctionnel, mais problème d'accès au site intranet ([www.formation.lab](http://www.formation.lab/)). Wireshark montre que le DNS ne renvoie pas le bon name server. 
 
-## Explication du Bug
+## Raisonnement
 J'ai regardé le fichier de configuration du soa et j'ai remarqué qu'il n'y avait pas de zone formation.lab de configuré.
 Le DNS n'est donc pas configuré pour la zone formation.lab. 
 Il n'y a donc aucune réponse appropriée pour l'URL [www.formation.lab](http://www.formation.lab/). 
@@ -128,7 +128,7 @@ Le ping réussi indique une résolution DNS correcte pour [www.formation.lab](ht
 ## Symptôme Collecté
 La zone formation.lab ne démarre pas correctement sur le serveur SOA.
 
-## Explication du Bug
+## Raisonnement
 J'ai remarqué des erreur lors du démmarage du serveur soa. J'ai donc lancé une trace Wireshark lors de la tentative de ping à soa.formation.lab et j'ai remarqué que le nom de domaine était "www.formation.lab.formation.lab". J'a donc cherché dans le fichier de zone formation.lab du soa et y ai remarqué des points manquants.
 Les erreurs dans le fichier de zone formation.lab : manque de point après le nom de domaine, ligne MX incorrecte, et absence de point après le NS du SOA. Ce point sert à indiquer à la zone que le domaine est terminé.
 
