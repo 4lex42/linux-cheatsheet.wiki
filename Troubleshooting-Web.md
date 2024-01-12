@@ -11,7 +11,7 @@
 **Outils Utilisés:**
 - `netstat -nltp`: Vérification du port d'écoute d'Apache2.
 - `wireshark`: Analyse des paquets pour comprendre le problème.
-- `ping`: Teste l'accessibilité au site www.formation.lab.
+- `links`: Teste l'accessibilité au site www.formation.lab.
 
 **Symptôme Collecté:**
 Client-1 ne peut plus accéder à sa page www.formation.lab.
@@ -38,7 +38,6 @@ ErrorLog /var/log/apache2/error.log
 LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combined
 CustomLog /var/log/apache2/access.log combined
 LogLevel debug
-
 ```
 
 **Configuration Apache2 Modifiée:**
@@ -55,15 +54,6 @@ ErrorLog /var/log/apache2/error.log
 LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combined
 CustomLog /var/log/apache2/access.log combined
 LogLevel debug
-
-DocumentRoot /var/www/html
-
-<Directory /var/www/html>
-    Options Indexes FollowSymLinks
-    AllowOverride All
-    Require all granted
-    DirectoryIndex index.html
-</Directory>
 ```
 
 **Résultat:**
@@ -105,11 +95,15 @@ Client-1 peut accéder à sa page via le port standard 80.
 La page d'accueil du site web interne de l'entreprise n'est plus accessible depuis [www.formation.lab](http://www.formation.lab/) ou 192.168.0.4. Le site reste accessible via 192.168.0.4/index.html.
 
 **Explication du Bug:**
+J'ai d'abord trouvé que les modules mpm_prefork et authz_core n'étaient pas activés lorsque j'ai essayé de démarrer le serveur www. J'ai donc créer le dossier mod-enabled et ai activé les modules grâce aux commandes a2enmod mpm_prefork et a2enmod authz_core. 
+J'ai ensuite démarré le serveur apache et utilisé la commande links http://www.woodytoys.lab depuis le poste client pour vérifier si cela fonctionnait et ça ne fonctionnait pas.
+J'ai ouvert une trace Wireshark lors du links pour et j'ai remarqué qu'il écoutait bien sur le port 80 mais j'ai quand même voulu vérifier grâce à netstat - nltp. Ainsi, j'ai remarqué que le port d'écoute d'Apache2 était incorrect.
+
 Problème d'accès à la page d'accueil du site web interne depuis des liens spécifiques.
 
 **Étapes de Résolution:**
-1. Utilisation de `netstat -nltp` pour identifier le port d'écoute.
-2. Activation des modules avec `a2enmod mpm_prefork` et `a2enmod authz_core`.
+1. Activation des modules avec `a2enmod mpm_prefork` et `a2enmod authz_core`.
+2. Utilisation de `netstat -nltp` pour identifier le port d'écoute.
 3. Modification du fichier de configuration Apache2 sur le serveur web "www" pour permettre l'accès au fichier sans utiliser `/index.html` dans les liens.
 
 **Configuration Apache2 Initiale:**
@@ -158,11 +152,19 @@ La page d'accueil du site web interne de l'entreprise est maintenant accessible 
 
 **Illustrations**
 
+- Capture d'écran de l'erreur au démarrage du serveur www parce que les modules mpm_prefork et authz_core n'étaient pas activés :
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6e5bf9a8-def5-46b6-9420-5d61ce983113)
+
 - Capture d'écran des commandes `a2enmod` pour activer les modules nécessaires
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/3b0df898-b837-4503-a841-4dfbace12363)
 
   Activation des modules nécessaires
+
+- Capture d'une trace Wireshark où on voit que le serveur apache écoute sur le port 80 même si il écoute en réalité sur le port 8080 :
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/2d464400-be51-46c1-ab48-4981f5ecc34c)
 
 - Capture d'écran de la commande `netstat -nltp` montrant le port d'écoute initial d'Apache2
 
