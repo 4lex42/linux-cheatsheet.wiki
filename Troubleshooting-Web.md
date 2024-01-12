@@ -17,6 +17,7 @@
 - `links`: Teste l'accessibilité au site www.formation.lab.
 
 **Symptôme Collecté:**
+
 Client-1 ne peut plus accéder à sa page www.formation.lab.
 
 **Raisonnement:**
