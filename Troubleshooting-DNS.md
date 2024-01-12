@@ -50,6 +50,8 @@ La commande dig confirme une erreur dans la résolution du domaine [www.google.c
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6adfbc48-c379-4a90-83d2-3778d3709bc8)
 
+La commande ifconfig nous montre que le client n'a pas d'addresse ip.
+
 4) Capture d'écran de Wireshark montrant l'absence d'information DNS dans la communication DHCP : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/5a62c77f-092f-4f2e-803f-a79eb30853b1)
