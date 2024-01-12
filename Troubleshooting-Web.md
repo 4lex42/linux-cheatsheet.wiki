@@ -11,16 +11,18 @@
 **Outils Utilisés:**
 - `netstat -nltp`: Vérification du port d'écoute d'Apache2.
 - `wireshark`: Analyse des paquets pour comprendre le problème.
+- `ping`: Teste l'accessibilité au site www.formation.lab.
 
 **Symptôme Collecté:**
-Client-1 ne peut plus accéder à sa page. Netstat montre qu'Apache2 écoute sur le port 8080. Correction attendue pour le port standard 80.
+Client-1 ne peut plus accéder à sa page www.formation.lab.
 
 **Explication du Bug:**
+J'ai d'abord trouvé que les modules mpm_prefork et authz_core n'étaient pas activés lorsque j'ai essayé de démarrer le serveur www. J'ai donc créer le dossier mod-enabled et ai activé les modules grâce aux commandes a2enmod mpm_prefork et a2enmod authz_core.
 Port d'écoute d'Apache2 incorrect.
 
 **Étapes de Résolution:**
-1. Utilisation de `netstat -nltp` pour identifier le port d'écoute.
-2. Activation des modules avec `a2enmod mpm_prefork` et `a2enmod authz_core`.
+1. Activation des modules avec `a2enmod mpm_prefork` et `a2enmod authz_core`.
+2. Utilisation de `netstat -nltp` pour identifier le port d'écoute.
 3. Modification de `apache2.conf` sur le serveur web "www" pour changer le port à 80.
 
 **Configuration Apache2 Initiale:**
@@ -67,6 +69,10 @@ DocumentRoot /var/www/html
 Client-1 peut accéder à sa page via le port standard 80.
 
 **Illustrations:**
+- Capture d'écran de l'erreur au démarrage du serveur www parce que les modules mpm_prefork et authz_core n'étaient pas activés :
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6e5bf9a8-def5-46b6-9420-5d61ce983113)
+
 - Capture d'écran des commandes `a2enmod` pour activer les modules nécessaires : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/91c3f723-d0c0-435d-a0cd-fc298befe990)
