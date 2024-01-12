@@ -99,7 +99,7 @@ Client-1 peut accéder à sa page via le port standard 80.
 **Symptôme Collecté:**
 La page d'accueil du site web interne de l'entreprise n'est plus accessible depuis [www.formation.lab](http://www.formation.lab/) ou 192.168.0.4. Le site reste accessible via 192.168.0.4/index.html.
 
-**Explication du Bug:**
+**Raisonnement:**
 J'ai d'abord trouvé que les modules mpm_prefork et authz_core n'étaient pas activés lorsque j'ai essayé de démarrer le serveur www. J'ai donc créer le dossier mod-enabled et ai activé les modules grâce aux commandes a2enmod mpm_prefork et a2enmod authz_core. 
 J'ai ensuite démarré le serveur apache et utilisé la commande links http://www.woodytoys.lab depuis le poste client pour vérifier si cela fonctionnait et ça ne fonctionnait pas.
 J'ai ouvert une trace Wireshark lors du links pour et j'ai remarqué qu'il écoutait bien sur le port 80 mais j'ai quand même voulu vérifier grâce à netstat - nltp. Ainsi, j'ai remarqué que le port d'écoute d'Apache2 était incorrect.
