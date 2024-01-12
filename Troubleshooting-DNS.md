@@ -21,7 +21,7 @@
 #### Symptôme Collecté
 Après le lancement de la simulation, le client1 ne peut pas accéder à Internet. Ping réussi avec IP (8.8.8.8) mais échoue avec URL (www.google.com). Il n'y a aucune information DNS dans /etc/resolv.conf.
 
-#### Explication du Bug
+#### Raisonnement
 Suite à une vérification grâce à un ifconfig, j'ai remarqué que le client n'avait pas encore d'addresse ip. J'ai donc utilisé la commande dhclient -r et dhclient afin de lui attribuer une nouvelle addresse ip dynamique.
 J'ai remarqué que le ping de www.google.com ne fonctionnait toujours pas alors, j'ai lancé une trace Wireshark et après quelques manipulations, j'ai remarqué que le serveur DHCP ne transmet pas l'IP du serveur DNS. (Wireshark n'a révélé aucune information concernant le DNS.) 
 Donc, le poste Client-1 n'obtient pas l’adresse du domaine lorsque celui-ci reçoit une adresse dynamique du serveur DHCP.
