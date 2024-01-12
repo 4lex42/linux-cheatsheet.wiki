@@ -38,7 +38,7 @@ LogLevel debug
 
 ```
 
-Configuration Apache2 Modifiée
+**Configuration Apache2 Modifiée:**
 
 
 ```apache
@@ -67,11 +67,23 @@ DocumentRoot /var/www/html
 Client-1 peut accéder à sa page via le port standard 80.
 
 **Illustrations:**
-- Capture d'écran des commandes `a2enmod` pour activer les modules nécessaires : [Capture ping IP](lien_vers_capture)
-- Activation des modules nécessaires.
-- Capture d'écran de la commande `netstat -nltp` montrant le port d'écoute initial d'Apache2 : [Capture netstat](lien_vers_capture)
-- Le port d'écoute initial est sur 8080.
-- Capture d'écran d'un `links` réussi avec l'adresse [http://www.formation.lab/](http://www.formation.lab/) sans spécifier la page (Après avoir modifié la configuration de Apache2 et installé le module `a2enmod dir` puis redémarré le serveur Apache) : [Capture links](lien_vers_capture) [Capture links html](lien_vers_capture)
+- Capture d'écran des commandes `a2enmod` pour activer les modules nécessaires : 
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/91c3f723-d0c0-435d-a0cd-fc298befe990)
+
+  Activation des modules nécessaires.
+
+- Capture d'écran de la commande `netstat -nltp` montrant le port d'écoute initial d'Apache2 : 
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/d4a5ad48-b298-49f5-966c-3173d6437ec4)
+
+  Le port d'écoute initial est sur 8080.
+- Capture d'écran d'un `links` réussi avec l'adresse [http://www.formation.lab/](http://www.formation.lab/) sans spécifier la page (Après avoir modifié la configuration de Apache2 et installé le module `a2enmod dir` puis redémarré le serveur Apache) : 
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/1a2e1c2f-c9f5-4975-b4ad-6db25c5a2d0c)
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/1913197a-bc86-43a8-a4df-ba7cbddd7ee1)
+
+  La commande links affiche avec succès le contenu de index.html.
 
 ## Situation 2
 
@@ -104,7 +116,8 @@ LogLevel debug
 
 ```
 
-Configuration Apache2 Modifiée
+**Configuration Apache2 Modifiée:**
+
 ```apache
 Listen 80
 ServerName www.formation.lab
@@ -128,25 +141,27 @@ DocumentRoot /var/www/html
 
 ```
 
-** Résultat **
+**Résultat**
 
 La page d'accueil du site web interne de l'entreprise est maintenant accessible sans utiliser `/index.html` dans les liens.
 
-** Illustrations **
+**Illustrations**
 
 - Capture d'écran des commandes `a2enmod` pour activer les modules nécessaires
-![Capture ping IP](lien_vers_capture)
 
-- Activation des modules nécessaires
-![Activation des modules nécessaires](lien_vers_capture)
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/3b0df898-b837-4503-a841-4dfbace12363)
+
+  Activation des modules nécessaires
 
 - Capture d'écran de la commande `netstat -nltp` montrant le port d'écoute initial d'Apache2
-![Capture netstat](lien_vers_capture)
 
-Le port d'écoute initial est bien sur 80.
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/0964c3b7-3734-4996-9e3b-cdcdd6688cd3)
+
+  Le port d'écoute initial est bien sur 80.
 
 - Capture d'écran d'un `links` réussi avec l'adresse [http://www.formation.lab/](http://www.formation.lab/) sans spécifier la page (Après avoir modifié la configuration de Apache2 et installé le module `a2enmod dir` puis redémarré le serveur Apache)
-![Capture links](lien_vers_capture)
-![Capture links html](lien_vers_capture)
 
-La commande `links` affiche avec succès le contenu de `index.html`.
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/cab88ef3-a27f-4d14-8699-be6336cf510e)
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6dd323a2-8b33-4f62-a5d1-8bd21360fc77)
+
+  La commande `links` affiche avec succès le contenu de `index.html`.
