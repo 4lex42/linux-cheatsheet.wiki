@@ -170,15 +170,15 @@ J'ai ensuite redémaré le soa et fait un ping à soa.formation.lab et ça fonct
   mail            IN      A       192.168.0.5
   ```
 
-## Le fichier de zone avant les corrections, montrant les erreurs.
+Le fichier de zone avant les corrections, montrant les erreurs.
 
-### Contenu avant correction du fichier de zone :
+- Contenu après correction du fichier de zone :
 
 ```plaintext
 $ORIGIN formation.lab.
 $TTL 1d
 
-@       IN      SOA     soa.formation.lab       vvds.ephec.be. (
+@       IN      SOA     soa.formation.lab.       vvds.ephec.be. (
                 2001062501 ; serial
                 21600      ; refresh after 6 hours
                 3600       ; retry after 1 hour
@@ -186,8 +186,8 @@ $TTL 1d
                 86400 )    ; minimum TTL of 1 day
 ;
 
-@       IN      NS      soa.formation.lab
-@       IN      MX      10      mail
+@       IN      NS      soa.formation.lab.
+@       IN      MX      10      mail.formation.lab
 
 soa             IN      A       192.168.0.2
 resolver        IN      A       192.168.0.1
