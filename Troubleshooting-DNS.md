@@ -119,7 +119,7 @@ Le ping réussi indique une résolution DNS correcte pour [www.formation.lab](ht
 La zone formation.lab ne démarre pas correctement sur le serveur SOA.
 
 ## Explication du Bug
-J'ai lancé une trace Wireshark lors de la tentative de ping à formation.lab et j'ai remarqué que le nom de domaine était "www.formation.lab.formation.lab". J'a donc cherché dans le fichier de zone formation.lab du soa et y ai remarqué des points manquants.
+J'ai remarqué des erreur lors du démmarage du serveur soa. J'ai donc lancé une trace Wireshark lors de la tentative de ping à soa.formation.lab et j'ai remarqué que le nom de domaine était "www.formation.lab.formation.lab". J'a donc cherché dans le fichier de zone formation.lab du soa et y ai remarqué des points manquants.
 Les erreurs dans le fichier de zone formation.lab : manque de point après le nom de domaine, ligne MX incorrecte, et absence de point après le NS du SOA. Ce point sert à indiquer à la zone que le domaine est terminé.
 
 ## Proposition de Solution
@@ -131,15 +131,15 @@ Corriger le fichier /etc/bind/formation.lab sur le serveur SOA :
 J'ai ensuite redémaré le soa et fait un ping à soa.formation.lab et ça fonctionnait.
 
 ## Illustrations
-- Trace Wireshark montrant le mauvais nom de domaine :
-
-![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6eab3ca3-e0d0-4637-852e-d6cf4149b61d)
-
 - Capture d'écran du message d'erreur lors du démarrage de la zone formation.lab : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/c3424013-bd3d-4017-b2da-cf6c90c9fd90)
 
   Message d'erreur indiquant un problème lors du démarrage de la zone.
+
+- Trace Wireshark montrant le mauvais nom de domaine :
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6eab3ca3-e0d0-4637-852e-d6cf4149b61d)
 
 - Contenu du fichier de zone /etc/bind/formation.lab avant la correction :
   ```plaintext
