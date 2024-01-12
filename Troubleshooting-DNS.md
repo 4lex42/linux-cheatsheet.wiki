@@ -18,7 +18,7 @@
 Après le lancement de la simulation, le client1 ne peut pas accéder à Internet. Ping réussi avec IP (8.8.8.8) mais échoue avec URL (www.google.com). Il n'y a aucune information DNS dans /etc/resolv.conf.
 
 #### Explication du Bug
-Comme le client n'avait pas encore d'addresse ip, j'ai utilisé la commande dhclient -r et dhclient afin de lui attribuer une nouvelle addresse ip dynamique.
+Suite à une vérification grâce à un ifconfig, j'ai remarqué que le client n'avait pas encore d'addresse ip. J'ai donc utilisé la commande dhclient -r et dhclient afin de lui attribuer une nouvelle addresse ip dynamique.
 J'ai remarqué que le ping de www.google.com ne fonctionnait toujours pas alors, j'ai lancé une trace Wireshark et après quelques manipulations, j'ai remarqué que le serveur DHCP ne transmet pas l'IP du serveur DNS. (Wireshark n'a révélé aucune information concernant le DNS.) 
 Donc, le poste Client-1 n'obtient pas l’adresse du domaine lorsque celui-ci reçoit une adresse dynamique du serveur DHCP.
 
@@ -46,17 +46,21 @@ La commande ping avec l'IP fonctionne correctement tandis que la commande ping a
 
 La commande dig confirme une erreur dans la résolution du domaine [www.google.com](http://www.google.com/) .
 
-3) Capture d'écran de Wireshark montrant l'absence d'information DNS dans la communication DHCP : 
+3) Capture d'écran de la commande ifconfig sur le client1:
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/6adfbc48-c379-4a90-83d2-3778d3709bc8)
+
+4) Capture d'écran de Wireshark montrant l'absence d'information DNS dans la communication DHCP : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/5a62c77f-092f-4f2e-803f-a79eb30853b1)
 
 Wireshark n'a pas détecté d'informations DNS dans la communication DHCP.
 
-4) Ajout de l'option domain-name-servers dans le fichier de configuration du DHCP : 
+5) Ajout de l'option domain-name-servers dans le fichier de configuration du DHCP : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/ce7c8333-32ce-4b65-8aa5-009bd7ac8151)
 
-5) Vérification du bon fonctionnement une fois le serveur DHCP redémarré : 
+6) Vérification du bon fonctionnement une fois le serveur DHCP redémarré : 
 
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/086c0af2-e9bc-4a12-8770-83796eaf35cf)
 
