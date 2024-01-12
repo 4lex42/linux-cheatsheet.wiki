@@ -17,8 +17,9 @@
 Client-1 ne peut plus accéder à sa page www.formation.lab.
 
 **Explication du Bug:**
-J'ai d'abord trouvé que les modules mpm_prefork et authz_core n'étaient pas activés lorsque j'ai essayé de démarrer le serveur www. J'ai donc créer le dossier mod-enabled et ai activé les modules grâce aux commandes a2enmod mpm_prefork et a2enmod authz_core.
-Port d'écoute d'Apache2 incorrect.
+J'ai d'abord trouvé que les modules mpm_prefork et authz_core n'étaient pas activés lorsque j'ai essayé de démarrer le serveur www. J'ai donc créer le dossier mod-enabled et ai activé les modules grâce aux commandes a2enmod mpm_prefork et a2enmod authz_core. 
+J'ai ensuite démarré le serveur apache et utilisé la commande links http://www.woodytoys.lab depuis le poste client pour vérifier si cela fonctionnait et ça ne fonctionnait pas.
+J'ai ouvert une trace Wireshark lors du links pour et j'ai remarqué qu'il écoutait bien sur le port 80 mais j'ai quand même voulu vérifier grâce à netstat - nltp. Ainsi, j'ai remarqué que le port d'écoute d'Apache2 était incorrect.
 
 **Étapes de Résolution:**
 1. Activation des modules avec `a2enmod mpm_prefork` et `a2enmod authz_core`.
@@ -78,6 +79,10 @@ Client-1 peut accéder à sa page via le port standard 80.
 ![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/91c3f723-d0c0-435d-a0cd-fc298befe990)
 
   Activation des modules nécessaires.
+
+- Capture d'une trace Wireshark où on voit que le serveur apache écoute sur le port 80 même si il écoute en réalité sur le port 8080 :
+
+![image](https://github.com/4lex42/linux-cheatsheet/assets/147047219/2d464400-be51-46c1-ab48-4981f5ecc34c)
 
 - Capture d'écran de la commande `netstat -nltp` montrant le port d'écoute initial d'Apache2 : 
 
