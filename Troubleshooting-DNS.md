@@ -1,9 +1,10 @@
 # Rapport de Troubleshooting DNS
 
-## Étudiant :
+**Étudiant :**
 - LAROY ALEX
 
-## Classe : 2TL1
+**Classe :** 
+- 2TL1
 
 ### Situation 1
 
