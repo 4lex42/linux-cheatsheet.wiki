@@ -23,7 +23,7 @@ Après le lancement de la simulation, le client1 ne peut pas accéder à Interne
 
 #### Raisonnement
 Suite à une vérification grâce à un ifconfig, j'ai remarqué que le client n'avait pas encore d'addresse ip. J'ai donc utilisé la commande dhclient -r et dhclient afin de lui attribuer une nouvelle addresse ip dynamique.
-J'ai remarqué que le ping de www.google.com ne fonctionnait toujours pas alors, j'ai lancé une trace Wireshark et après quelques manipulations, j'ai remarqué que le serveur DHCP ne transmet pas l'IP du serveur DNS. (Wireshark n'a révélé aucune information concernant le DNS.) 
+J'ai remarqué que le ping de www.google.com ne fonctionnait toujours pas alors, j'ai lancé une trace Wireshark et après un ping de www.google.com, j'ai remarqué que le serveur DHCP ne transmet pas l'IP du serveur DNS. (Wireshark n'a révélé aucune information concernant le DNS.) 
 Donc, le poste Client-1 n'obtient pas l’adresse du domaine lorsque celui-ci reçoit une adresse dynamique du serveur DHCP.
 
 #### Proposition de Solution
